@@ -4,6 +4,8 @@
  */
 package atividade00.pm;
 
+import java.util.Scanner;
+
 /**
  *
  * @author glbra
@@ -14,7 +16,28 @@ public class Atividade00PM {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        Scanner sc = new Scanner(System.in);
+
+        int x;
+        do {
+            System.out.print("Digite um numero inteiro maior ou igual a zero: ");
+            x = sc.nextInt();
+            if (x < 0) System.out.println("Numero invalido!");
+        } while (x < 0);
+
+        System.out.print(x + "! = ");
+
+        if (x == 0 || x == 1) System.out.println("1");
+        else {
+            int fatorial = 1;
+
+            for (int i = x; i > 1; i--) {
+                System.out.print(i + " * ");
+                fatorial *= i;
+            }
+
+            System.out.print("1 = " + fatorial);
+        }
     }
     
 }
