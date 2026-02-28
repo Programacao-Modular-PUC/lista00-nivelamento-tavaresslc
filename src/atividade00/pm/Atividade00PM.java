@@ -18,53 +18,43 @@ public class Atividade00PM {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int[] xyz = new int[3];
+        int[] prog = new int[readInt(
+                sc, "Informe o numero de alunos matriculados em Programacao: "
+        )];
 
-        for (int i = 0; i < xyz.length; i++) {
-            xyz[i] = readInt(sc, "Digite o " + (i + 1) + "° numero inteiro: ");
+        for (int i = 0; i < prog.length; i++) {
+            prog[i] = readInt(sc, "Informe o numero de matricula do " + (i + 1) + "° aluno de Programacao: ");
         }
 
-        int lowLim = Math.min(xyz[1], xyz[2]);
-        int uppLim = Math.max(xyz[1], xyz[2]);
-
-        boolean inside = xyz[0] >= lowLim && xyz[0] <= uppLim;
-
-        System.out.println("O maior numero e' " + (Math.max(xyz[0], uppLim)));
-        System.out.println("O menor numero e' " + (Math.min(xyz[0], lowLim)));
-
-        System.out.println(
-                xyz[0] + (inside ? "" : " nao") +
-                        " esta dentro do intervalo [" + lowLim + ", " + uppLim + "]"
+        int n = readInt(
+                sc, "Informe o numero de alunos matriculados em Modelagem: "
         );
 
-        System.out.println(
-                xyz[0] + (!inside ? "" : " nao") +
-                        " esta fora do intervalo [" + lowLim + ", " + uppLim + "]"
-        );
+        int[] simul = new int[Math.max(prog.length, n)];
+        int count = 0;
 
-        if (xyz[1] != 0) {
-            System.out.println(
-                    xyz[0] + (xyz[0] % xyz[1] != 0 ? " nao" : "") +
-                            " e' divisivel por " + xyz[1]
+        for (int i = 0; i < n; i++) {
+            int mat = readInt(
+                    sc, "Informe o numero de matricula do " + (i + 1) + "° aluno de Modelagem: "
             );
-        } else {
-            System.out.println(
-                    "Nao e possivel realizar a divisao de " + xyz[0] + " por " + xyz[1] +
-                            ", pois a divisao por zero nao e definida na matematica."
-            );
+
+            if (contains(prog, mat)) simul[count++] = mat;
         }
 
-        if (xyz[2] != 0) {
-            System.out.println(
-                    xyz[0] + (xyz[0] % xyz[2] != 0 ? " nao" : "") +
-                            " e' divisivel por " + xyz[2]
-            );
-        } else {
-            System.out.println(
-                    "Nao e possivel realizar a divisao de " + xyz[0] + " por " + xyz[2] +
-                            ", pois a divisao por zero nao e definida na matematica."
-            );
+        System.out.println("Alunos que estao matriculados simultaneamente nas duas UCs:");
+
+        for (int i = 0; i < count; i++) {
+            System.out.println((i + 1) + ". " + simul[i]);
         }
+    }
+
+    public static boolean contains(int[] arr, int val) {
+        for (int j : arr) {
+            if (j == val) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static int readInt(Scanner sc, String message) {
@@ -72,7 +62,13 @@ public class Atividade00PM {
             System.out.print(message);
 
             if (sc.hasNextInt()) {
-                return sc.nextInt();
+                int x = sc.nextInt();
+
+                if (x <= 0) {
+                    System.out.println("Valor invalido! Digite um numero inteiro positivo maior que 0.");
+                } else {
+                    return x;
+                }
             } else {
                 System.out.println("Valor invalido! Digite um numero inteiro.");
                 sc.next();
