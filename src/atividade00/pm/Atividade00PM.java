@@ -18,48 +18,48 @@ public class Atividade00PM {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int n = readInt(sc, "Informe o tamanho do vetor X: ", true);
-        int m = readInt(sc, "Informe o tamanho do vetor Y: ", true);
+        int maiorIdade = -1;
+        int menorIdade = -1;
+        int countCondicao = 0;
 
-        int[] z = new int[n + m];
+        int count = 1;
 
-        System.out.println("Informe os valores do vetor X:");
-        for (int i = 0; i < n; i++) {
-            z[i] = readInt(sc, "X[" + i + "] = ", false);
-        }
+        int sexo, cor_olho, cor_cabelo;
+        int idade = readInt(sc, "Digite a idade do " + count + "° habitante: ", 0);
+        while (idade >= 0) {
+            sexo = readInt(sc, "Digite qual o sexo do " + count + "° habitante (1 - Masculino, 2 - Feminino): ", 2);
+            cor_olho = readInt(sc, "Digite a cor dos olhos do " + count + "° habitante (1 - Azuis, 2 - Verdes, 3 - Castanhos): ", 3);
+            cor_cabelo = readInt(sc, "Digite a cor dos cabelos do " + count + "° habitante (1 - Louros, 2 - Castanhos, 3 - Pretos): ", 3);
 
-        int count = n;
+            count++;
 
-        System.out.println("Informe os valores do vetor Y:");
-        for (int i = 0; i < m; i++) {
-            int val = readInt(sc, "Y[" + i + "] = ", false);
-
-            if (!contains(z, val)) z[count++] = val;
-        }
-
-        System.out.print("Z = [");
-        for (int i = 0; i < count - 1; i++) System.out.print(z[i] + ", ");
-        System.out.print(z[count - 1] + "]");
-    }
-
-    public static boolean contains(int[] arr, int val) {
-        for (int j : arr) {
-            if (j == val) {
-                return true;
+            if (maiorIdade == -1) {
+                maiorIdade = idade;
+                menorIdade = idade;
+            } else if (maiorIdade < idade) {
+                maiorIdade = idade;
+            } else if (menorIdade > idade) {
+                menorIdade = idade;
             }
+
+            if (sexo == 2 && idade >= 18 && idade <= 35 && cor_olho == 2 && cor_cabelo == 1) countCondicao++;
+            idade = readInt(sc, "Digite a idade do " + count + "° habitante: ", 0);
         }
-        return false;
+
+        System.out.println("A maior idade entre os habitantes e' " + maiorIdade);
+        System.out.println("A menor idade entre os habitantes e' " + menorIdade);
+        System.out.println("O numero de habitantes que seguem as condicoes e' " + countCondicao);
     }
 
-    public static int readInt(Scanner sc, String message, boolean condition) {
+    public static int readInt(Scanner sc, String message, int condition) {
         while (true) {
             System.out.print(message);
 
             if (sc.hasNextInt()) {
                 int x = sc.nextInt();
 
-                if (condition && x <= 0) {
-                    System.out.println("Valor invalido! Digite um numero inteiro positivo maior que 0.");
+                if (condition != 0 && (x <= 0 || x > condition)) {
+                    System.out.println("Valor invalido! Digite um dos numeros informados.");
                 } else {
                     return x;
                 }
