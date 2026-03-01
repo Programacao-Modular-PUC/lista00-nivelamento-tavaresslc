@@ -18,34 +18,28 @@ public class Atividade00PM {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int[] prog = new int[readInt(
-                sc, "Informe o numero de alunos matriculados em Programacao: "
-        )];
+        int n = readInt(sc, "Informe o tamanho do vetor X: ", true);
+        int m = readInt(sc, "Informe o tamanho do vetor Y: ", true);
 
-        for (int i = 0; i < prog.length; i++) {
-            prog[i] = readInt(sc, "Informe o numero de matricula do " + (i + 1) + "° aluno de Programacao: ");
-        }
+        int[] z = new int[n + m];
 
-        int n = readInt(
-                sc, "Informe o numero de alunos matriculados em Modelagem: "
-        );
-
-        int[] simul = new int[Math.max(prog.length, n)];
-        int count = 0;
-
+        System.out.println("Informe os valores do vetor X:");
         for (int i = 0; i < n; i++) {
-            int mat = readInt(
-                    sc, "Informe o numero de matricula do " + (i + 1) + "° aluno de Modelagem: "
-            );
-
-            if (contains(prog, mat)) simul[count++] = mat;
+            z[i] = readInt(sc, "X[" + i + "] = ", false);
         }
 
-        System.out.println("Alunos que estao matriculados simultaneamente nas duas UCs:");
+        int count = n;
 
-        for (int i = 0; i < count; i++) {
-            System.out.println((i + 1) + ". " + simul[i]);
+        System.out.println("Informe os valores do vetor Y:");
+        for (int i = 0; i < m; i++) {
+            int val = readInt(sc, "Y[" + i + "] = ", false);
+
+            if (!contains(z, val)) z[count++] = val;
         }
+
+        System.out.print("Z = [");
+        for (int i = 0; i < count - 1; i++) System.out.print(z[i] + ", ");
+        System.out.print(z[count - 1] + "]");
     }
 
     public static boolean contains(int[] arr, int val) {
@@ -57,14 +51,14 @@ public class Atividade00PM {
         return false;
     }
 
-    public static int readInt(Scanner sc, String message) {
+    public static int readInt(Scanner sc, String message, boolean condition) {
         while (true) {
             System.out.print(message);
 
             if (sc.hasNextInt()) {
                 int x = sc.nextInt();
 
-                if (x <= 0) {
+                if (condition && x <= 0) {
                     System.out.println("Valor invalido! Digite um numero inteiro positivo maior que 0.");
                 } else {
                     return x;
