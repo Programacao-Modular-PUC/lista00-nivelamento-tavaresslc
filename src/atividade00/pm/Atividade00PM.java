@@ -45,7 +45,7 @@ public class Atividade00PM {
 
         System.out.println("Valor geral: R$ " + String.format("%.2f", valGeral).replace(".", ","));
         System.out.println("Valor da comissao: R$ " + String.format("%.2f", valGeral * 0.05).replace(".", ","));
-        System.out.println("Objeto mais vendido: Valor R$ " + String.format("%.2f", val[maisVendas]).replace(".", ",") + ", Posicao " + maisVendas);
+        System.out.println("Objeto mais vendido: Valor R$ " + String.format("%.2f", val[maisVendas]).replace(".", ",") + ", Posicao " + (maisVendas + 1));
     }
 
     public static double readDouble(Scanner sc, String message) {
