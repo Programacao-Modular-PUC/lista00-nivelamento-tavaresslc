@@ -18,48 +18,79 @@ public class Atividade00PM {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int maiorIdade = -1;
-        int menorIdade = -1;
-        int countCondicao = 0;
+        char[] gabarito = new char[8];
+        int[][] alunos = new int[10][2];
+        int count = 0;
 
-        int count = 1;
+        char[] condition = {'a', 'b', 'c', 'd', 'e'};
 
-        int sexo, cor_olho, cor_cabelo;
-        int idade = readInt(sc, "Digite a idade do " + count + "° habitante: ", 0);
-        while (idade >= 0) {
-            sexo = readInt(sc, "Digite qual o sexo do " + count + "° habitante (1 - Masculino, 2 - Feminino): ", 2);
-            cor_olho = readInt(sc, "Digite a cor dos olhos do " + count + "° habitante (1 - Azuis, 2 - Verdes, 3 - Castanhos): ", 3);
-            cor_cabelo = readInt(sc, "Digite a cor dos cabelos do " + count + "° habitante (1 - Louros, 2 - Castanhos, 3 - Pretos): ", 3);
-
-            count++;
-
-            if (maiorIdade == -1) {
-                maiorIdade = idade;
-                menorIdade = idade;
-            } else if (maiorIdade < idade) {
-                maiorIdade = idade;
-            } else if (menorIdade > idade) {
-                menorIdade = idade;
-            }
-
-            if (sexo == 2 && idade >= 18 && idade <= 35 && cor_olho == 2 && cor_cabelo == 1) countCondicao++;
-            idade = readInt(sc, "Digite a idade do " + count + "° habitante: ", 0);
+        System.out.println("Informe o gabarito da prova");
+        for (int i = 0; i < gabarito.length; i++) {
+            gabarito[i] =  readChar(sc, "Questao " + (i + 1) + ". (a) (b) (c) (d) (e): ", condition);
         }
 
-        System.out.println("A maior idade entre os habitantes e' " + maiorIdade);
-        System.out.println("A menor idade entre os habitantes e' " + menorIdade);
-        System.out.println("O numero de habitantes que seguem as condicoes e' " + countCondicao);
+        for (int i = 0; i < alunos.length; i++) {
+            alunos[i][0] = readInt(sc, "Informe o numero do " + (i + 1) + "° aluno: ");
+
+            System.out.println("Informe qual alternativa o aluno " + alunos[i][0] + " assinalou em cada questao");
+            for (int j = 0; j < gabarito.length; j++) {
+                if (gabarito[j] == readChar(sc, "Questao " + (j + 1) + ". (a) (b) (c) (d) (e): ", condition)) {
+                    alunos[i][1]++;
+                }
+            }
+        }
+
+        for (int i = 0; i < alunos.length; i++) {
+            System.out.println((i + 1) + ". Numero: " + alunos[i][0] + " Nota: " + alunos[i][1]);
+            if (alunos[i][1] >= 6) count++;
+        }
+
+        System.out.println("Porcentagem de aprovacao: " + (count * 10) + "%");
     }
 
-    public static int readInt(Scanner sc, String message, int condition) {
+    public static boolean contains(char[] arr, int val) {
+        for (int j : arr) {
+            if (j == val) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static char readChar(Scanner sc, String message, char[] condition) {
+        while (true) {
+            System.out.print(message);
+
+            if (sc.hasNext()) {
+                String str = sc.next();
+
+                if (str.length() != 1) {
+                    System.out.println("Valor invalido! Digite um caractere valido.");
+                } else {
+                    char c = str.charAt(0);
+
+                    if (contains(condition, c)) {
+                        return c;
+                    } else {
+                        System.out.println("Valor invalido! Digite um caractere valido.");
+                    }
+                }
+            } else {
+                System.out.println("Valor invalido! Digite um caractere valido.");
+                sc.next();
+            }
+        }
+    }
+
+    public static int readInt(Scanner sc, String message) {
         while (true) {
             System.out.print(message);
 
             if (sc.hasNextInt()) {
                 int x = sc.nextInt();
 
-                if (condition != 0 && (x <= 0 || x > condition)) {
-                    System.out.println("Valor invalido! Digite um dos numeros informados.");
+                if (x <= 0) {
+                    System.out.println("Valor invalido! Digite um numero inteiro positivo maior que 0.");
                 } else {
                     return x;
                 }
