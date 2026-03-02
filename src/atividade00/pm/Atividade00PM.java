@@ -18,42 +18,46 @@ public class Atividade00PM {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int[] v = new int[6];
-        System.out.println("Digite 6 numeros inteiros:");
-        for (int i = 0; i < v.length; i++) {
-            v[i] = readInt(sc, "v["+ i +"] = ");
-        }
+        String[] meses = {
+                "janeiro", "fevereiro", "marco", "abril",
+                "maio", "junho", "julho", "agosto",
+                "setembro", "outubro", "novembro", "dezembro"
+        };
+        double[][] val = new double[12][4];
+        double[] totalSemana = new double[4];
+        double[] totalMes = new double[12];
+        double totalAno = 0.0;
 
-        int sumPares = 0;
-        System.out.println("Os numeros pares sao:");
-        for (int i = 0; i < v.length; i++) {
-            if (v[i] % 2 == 0) {
-                System.out.println("numero " + v[i] + " na posicao " + (i + 1));
-                sumPares += v[i];
+        for (int i = 0; i < val.length; i++) {
+            for (int j = 0; j < val[i].length; j++) {
+                val[i][j] = readDouble(sc, "Informe o valor das vendas da " + (j + 1) + "° semana do mes de " + meses[i] + ": R$ ");
+                totalSemana[j] += val[i][j];
+                totalMes[i] += val[i][j];
+                totalAno += val[i][j];
             }
         }
-        System.out.println("Soma dos pares = " + sumPares);
 
-        int countImpares = 0;
-        System.out.println("Os numeros impares sao:");
-        for (int i = 0; i < v.length; i++) {
-            if (v[i] % 2 == 1) {
-                System.out.println("numero " + v[i] + " na posicao " + (i + 1));
-                countImpares++;
-            }
+        for (int j = 0; j < totalSemana.length; j++) {
+            System.out.println("Total da" + (j + 1) + "° semana no ano: R$ "
+                    + String.format("%.2f", totalSemana[j]).replace(".", ","));
         }
-        System.out.println("Quantidade de impares = " + countImpares);
+
+        for (int i = 0; i < totalMes.length; i++) {
+            System.out.println("Total em" + meses[i] + ": R$ " + String.format("%.2f", totalMes[i]).replace(".", ","));
+        }
+
+        System.out.println("Total no ano: R$ " + String.format("%.2f", totalAno).replace(".", ","));
     }
 
-    public static int readInt(Scanner sc, String message) {
+
+    public static double readDouble(Scanner sc, String message) {
         while (true) {
             System.out.print(message);
 
-            if (sc.hasNextInt()) {
-                return sc.nextInt();
-            } else {
-                System.out.println("Valor invalido! Digite um numero inteiro.");
-                sc.next();
+            try {
+                return Double.parseDouble(sc.next().trim().replace(",", "."));
+            } catch (NumberFormatException e) {
+                System.out.println("Valor inválido. Digite um numero decimal valido.");
             }
         }
     }
